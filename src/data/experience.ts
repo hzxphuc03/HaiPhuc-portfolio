@@ -55,5 +55,41 @@ export const experiences: ExperienceItem[] = [
       'K8s / HA',
     ],
   },
-  // TODO: Bạn có thể thêm các mốc kinh nghiệm / học vấn trước đó ngay bên dưới
+  {
+    id: 'fsel-five-star-elearning',
+    company: 'FSEL (Five-star E-Learning)',
+    department: {
+      vi: 'Nền tảng Giáo dục & Học tập Trực tuyến',
+      en: 'E-Learning & EdTech Platform',
+    },
+    role: {
+      vi: 'Lập trình viên Frontend (Angular)',
+      en: 'Frontend Developer (Angular)',
+    },
+    period: {
+      // TODO: Cập nhật mốc thời gian chính xác tại FSEL (VD: "06/2023 – 08/2024")
+      vi: 'Trước đó',
+      en: 'Previously',
+    },
+    location: {
+      vi: 'Hà Nội, Việt Nam',
+      en: 'Hanoi, Vietnam',
+    },
+    current: false,
+    summary: {
+      vi: 'Phát triển giao diện web bằng Angular cho nền tảng học tiếng Anh trực tuyến Five-star E-Learning (FSEL).',
+      en: 'Developed Angular web interfaces for the Five-star E-Learning (FSEL) online learning platform.',
+    },
+    highlights: [
+      {
+        vi: 'Xây dựng và tối ưu các màn hình học tập tương tác bằng Angular, TypeScript và RxJS trên nền tảng FSEL.',
+        en: 'Built and optimized interactive learning screens using Angular, TypeScript, and RxJS on the FSEL platform.',
+      },
+      {
+        vi: 'Phối hợp với đội ngũ sản phẩm và backend để tích hợp REST API, chuẩn hóa component dùng chung và cải thiện trải nghiệm đa thiết bị.',
+        en: 'Collaborated with product and backend teams to integrate REST APIs, standardize reusable components, and improve responsiveness.',
+      },
+    ],
+    techStack: ['Angular', 'TypeScript', 'RxJS', 'REST API'],
+  },
 ];
