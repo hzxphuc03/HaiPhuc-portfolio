@@ -37,7 +37,7 @@ export const projects: Project[] = [
     links: {
       // TODO: Cập nhật link live / github thật hoặc xóa nếu là dự án nội bộ
       live: 'https://portfolio.phamhaiphuc.id.vn',
-      github: 'https://github.com/phamhaiphuc',
+      github: 'https://github.com/hzxphuc03',
     },
     tracks: [
       {
@@ -139,7 +139,7 @@ export const projects: Project[] = [
     accentColor: '#254b7c',
     techStack: ['Flutter', 'Riverpod', 'Clean Architecture', 'GitHub Actions', 'REST API'],
     links: {
-      github: 'https://github.com/phamhaiphuc',
+      github: 'https://github.com/hzxphuc03',
     },
     tracks: [
       {
@@ -224,7 +224,7 @@ export const projects: Project[] = [
     techStack: ['React 19', 'Next.js', 'Three.js / R3F', 'Tailwind CSS', 'React Query', 'Zustand', 'Framer Motion'],
     links: {
       live: 'https://portfolio.phamhaiphuc.id.vn',
-      github: 'https://github.com/phamhaiphuc',
+      github: 'https://github.com/hzxphuc03',
     },
     tracks: [
       {

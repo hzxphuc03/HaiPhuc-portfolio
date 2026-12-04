@@ -27,7 +27,7 @@ export const profile: ProfileData = {
   },
   // TODO: Thêm ảnh chân dung tại public/images/avatar.webp rồi mở comment dòng dưới
   // avatar: '/images/avatar.webp',
-  email: 'contact@phamhaiphuc.id.vn', // TODO: Cập nhật email chính thức của bạn
+  email: 'phucpanda2003@gmail.com',
   cvUrl: {
     // TODO: Đặt file PDF CV của bạn vào thư mục public/cv/
     vi: '/cv/Pham-Hai-Phuc-CV-VI.pdf',
@@ -53,8 +53,7 @@ export const profile: ProfileData = {
     availableForWork: true,
   },
   socials: {
-    // TODO: Cập nhật link GitHub & LinkedIn thật của bạn
-    github: 'https://github.com/phamhaiphuc',
-    linkedin: 'https://linkedin.com/in/phamhaiphuc',
+    github: 'https://github.com/hzxphuc03',
+    linkedin: 'https://www.linkedin.com/in/h%E1%BA%A3i-ph%C3%BAc-ph%E1%BA%A1m-8b202b417/',
   },
 };
