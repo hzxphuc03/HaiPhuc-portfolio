@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e5f74" />
+      <stop offset="55%" stop-color="#163a47" />
+      <stop offset="100%" stop-color="#121618" />
+    </linearGradient>
+    <clipPath id="frameClip">
+      <rect x="380" y="210" width="840" height="580" rx="26" />
+    </clipPath>
+    <clipPath id="leftHalf">
+      <polygon points="380,210 980,210 620,790 380,790" />
+    </clipPath>
+    <clipPath id="rightHalf">
+      <polygon points="980,210 1220,210 1220,790 620,790" />
+    </clipPath>
+  </defs>
+
+  <!-- Flat Spotify-style duotone base -->
+  <rect width="1600" height="1000" fill="url(#bg)" />
+
+  <!-- Subtle architectural grid / rings -->
+  <g stroke="#ffffff" stroke-opacity="0.09" stroke-width="3">
+    <circle cx="1360" cy="180" r="320" />
+    <circle cx="1360" cy="180" r="220" />
+    <circle cx="240" cy="820" r="240" />
+  </g>
+
+  <!-- Outer viewfinder crop corners -->
+  <g stroke="#67e8f9" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 332 250 V 170 H 412" />
+    <path d="M 1188 170 H 1268 V 250" />
+    <path d="M 332 750 V 830 H 412" />
+    <path d="M 1188 830 H 1268 V 750" />
+  </g>
+
+  <!-- Flat offset frame shadow -->
+  <rect x="400" y="232" width="840" height="580" rx="26" fill="#0b1114" fill-opacity="0.55" />
+
+  <!-- Main 2D Picture Frame -->
+  <g clip-path="url(#frameClip)">
+    <rect x="380" y="210" width="840" height="580" fill="#13232a" />
+
+    <!-- LEFT SIDE: Flat Stylized Low-Res Pixel Blocks -->
+    <g clip-path="url(#leftHalf)">
+      <rect x="380" y="210" width="600" height="580" fill="#172c35" />
+      <!-- Flat pixel mosaic representing low-res input -->
+      <rect x="380" y="210" width="90" height="90" fill="#1f4452" />
+      <rect x="470" y="210" width="90" height="90" fill="#275668" />
+      <rect x="560" y="210" width="90" height="90" fill="#1b3a47" />
+      <rect x="650" y="210" width="90" height="90" fill="#2c6478" />
+      <rect x="740" y="210" width="90" height="90" fill="#1f4452" />
+      <rect x="830" y="210" width="90" height="90" fill="#275668" />
+
+      <rect x="380" y="300" width="90" height="90" fill="#275668" />
+      <rect x="470" y="300" width="90" height="90" fill="#32738a" />
+      <rect x="560" y="300" width="90" height="90" fill="#275668" />
+      <rect x="650" y="300" width="90" height="90" fill="#1f4452" />
+      <rect x="740" y="300" width="90" height="90" fill="#32738a" />
+      <rect x="830" y="300" width="90" height="90" fill="#1b3a47" />
+
+      <rect x="380" y="390" width="90" height="90" fill="#1b3a47" />
+      <rect x="470" y="390" width="90" height="90" fill="#275668" />
+      <rect x="560" y="390" width="90" height="90" fill="#3b89a3" />
+      <rect x="650" y="390" width="90" height="90" fill="#2c6478" />
+      <rect x="740" y="390" width="90" height="90" fill="#1f4452" />
+
+      <rect x="380" y="480" width="90" height="90" fill="#2c6478" />
+      <rect x="470" y="480" width="90" height="90" fill="#3b89a3" />
+      <rect x="560" y="480" width="90" height="90" fill="#4aa4c2" />
+      <rect x="650" y="480" width="90" height="90" fill="#32738a" />
+      <rect x="740" y="480" width="90" height="90" fill="#275668" />
+
+      <rect x="380" y="570" width="90" height="90" fill="#32738a" />
+      <rect x="470" y="570" width="90" height="90" fill="#4aa4c2" />
+      <rect x="560" y="570" width="90" height="90" fill="#2c6478" />
+      <rect x="650" y="570" width="90" height="90" fill="#1f4452" />
+
+      <rect x="380" y="660" width="90" height="130" fill="#275668" />
+      <rect x="470" y="660" width="90" height="130" fill="#1f4452" />
+      <rect x="560" y="660" width="90" height="130" fill="#32738a" />
+    </g>
+
+    <!-- RIGHT SIDE: Ultra-Crisp Flat 2D Vector Landscape (HD Upscaled Output) -->
+    <g clip-path="url(#rightHalf)">
+      <rect x="600" y="210" width="620" height="580" fill="#122730" />
+
+      <!-- Rising geometric cyan sun -->
+      <circle cx="1060" cy="365" r="78" fill="#67e8f9" fill-opacity="0.18" />
+      <circle cx="1060" cy="365" r="46" fill="#67e8f9" />
+
+      <!-- Sharp layered 2D vector mountain peaks -->
+      <polygon points="560,790 845,420 1070,790" fill="#1f6f87" />
+      <polygon points="845,420 960,610 885,610 845,510" fill="#38bdf8" fill-opacity="0.55" />
+
+      <polygon points="780,790 1030,470 1240,790" fill="#2687a3" />
+      <polygon points="1030,470 1140,645 1065,645 1030,555" fill="#a5f3fc" fill-opacity="0.7" />
+
+      <!-- Foreground crisp geometric ridge -->
+      <polygon points="620,790 920,560 1220,790" fill="#0f3e4d" />
+      <polyline points="620,790 920,560 1220,790" stroke="#67e8f9" stroke-width="4" fill="none" />
+
+      <!-- Crisp 2D clarity sparkles -->
+      <path d="M 920 320 L 927 338 L 945 345 L 927 352 L 920 370 L 913 352 L 895 345 L 913 338 Z" fill="#ffffff" />
+      <path d="M 1142 462 L 1147 474 L 1159 479 L 1147 484 L 1142 496 L 1137 484 L 1125 479 L 1137 474 Z" fill="#1ed760" />
+    </g>
+  </g>
+
+  <!-- Outer crisp frame border -->
+  <rect x="380" y="210" width="840" height="580" rx="26" stroke="#a5f3fc" stroke-opacity="0.55" stroke-width="5" />
+
+  <!-- Bold diagonal vector upscale split line + handle -->
+  <line x1="1010" y1="162" x2="590" y2="838" stroke="#67e8f9" stroke-width="8" stroke-linecap="round" />
+  <circle cx="800" cy="500" r="32" fill="#121212" stroke="#67e8f9" stroke-width="6" />
+  <path d="M 786 500 L 796 490 M 786 500 L 796 510 M 814 500 L 804 490 M 814 500 L 804 510" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Minimal geometric accent bar (bottom-left) -->
+  <path d="M 136 900 H 320 M 136 926 H 246" stroke="#ffffff" stroke-opacity="0.32" stroke-width="7" stroke-linecap="round" />
+</svg>

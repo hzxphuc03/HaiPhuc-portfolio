@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1f5f46" />
+      <stop offset="55%" stop-color="#173a2d" />
+      <stop offset="100%" stop-color="#141816" />
+    </linearGradient>
+    <linearGradient id="bagFill" x1="600" y1="300" x2="960" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#297a5a" />
+      <stop offset="100%" stop-color="#194b38" />
+    </linearGradient>
+  </defs>
+
+  <!-- Flat Spotify-style duotone base -->
+  <rect width="1600" height="1000" fill="url(#bg)" />
+
+  <!-- Subtle geometric vinyl arcs matching CoverArt -->
+  <g stroke="#ffffff" stroke-opacity="0.1" stroke-width="3">
+    <circle cx="1360" cy="180" r="340" />
+    <circle cx="1360" cy="180" r="240" />
+    <circle cx="1360" cy="180" r="140" />
+  </g>
+
+  <!-- Minimalist 2D dot matrix (bottom-left accent) -->
+  <g fill="#1ed760" fill-opacity="0.22">
+    <circle cx="140" cy="760" r="6" />
+    <circle cx="184" cy="760" r="6" />
+    <circle cx="228" cy="760" r="6" />
+    <circle cx="272" cy="760" r="6" />
+    <circle cx="140" cy="804" r="6" />
+    <circle cx="184" cy="804" r="6" />
+    <circle cx="228" cy="804" r="6" />
+    <circle cx="272" cy="804" r="6" />
+    <circle cx="140" cy="848" r="6" />
+    <circle cx="184" cy="848" r="6" />
+    <circle cx="228" cy="848" r="6" />
+    <circle cx="272" cy="848" r="6" />
+  </g>
+
+  <!-- Flat tonal backdrop shape -->
+  <rect x="440" y="190" width="720" height="620" rx="36" fill="#121212" fill-opacity="0.34" />
+
+  <!-- Secondary flat order receipt card (tilted behind) -->
+  <g transform="translate(880 280) rotate(9)">
+    <rect x="0" y="0" width="230" height="290" rx="22" fill="#181818" stroke="#1ed760" stroke-opacity="0.45" stroke-width="4" />
+    <rect x="34" y="42" width="96" height="14" rx="7" fill="#1ed760" />
+    <rect x="34" y="80" width="156" height="12" rx="6" fill="#ffffff" fill-opacity="0.22" />
+    <rect x="34" y="110" width="128" height="12" rx="6" fill="#ffffff" fill-opacity="0.16" />
+    <line x1="34" y1="158" x2="196" y2="158" stroke="#ffffff" stroke-opacity="0.14" stroke-width="3" stroke-dasharray="10 10" />
+    <circle cx="62" cy="216" r="24" fill="#1ed760" fill-opacity="0.18" />
+    <path d="M 52 216 L 60 224 L 74 208" stroke="#1ed760" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="104" y="206" width="82" height="18" rx="9" fill="#ffffff" fill-opacity="0.25" />
+  </g>
+
+  <!-- Main Flat 2D Shopping Tote / Storefront Bag -->
+  <g transform="translate(510 230)">
+    <!-- Flat offset shadow -->
+    <rect x="24" y="148" width="380" height="410" rx="32" fill="#0d1411" fill-opacity="0.5" />
+
+    <!-- Bag handle (crisp 2D stroke) -->
+    <path
+      d="M 118 148 V 92 C 118 36 160 0 214 0 C 268 0 310 36 310 92 V 148"
+      stroke="#d1fae5"
+      stroke-width="20"
+      stroke-linecap="round"
+      fill="none"
+    />
+
+    <!-- Main bag body -->
+    <rect x="0" y="130" width="428" height="410" rx="32" fill="url(#bagFill)" stroke="#a7f3d0" stroke-opacity="0.65" stroke-width="5" />
+
+    <!-- Flat storefront awning accent strip across top of bag -->
+    <path d="M 5 162 C 5 144 18 135 32 135 H 396 C 410 135 423 144 423 162 V 210 H 5 Z" fill="#1ed760" fill-opacity="0.16" />
+    <line x1="5" y1="210" x2="423" y2="210" stroke="#a7f3d0" stroke-opacity="0.28" stroke-width="3" />
+
+    <!-- Handle grommets -->
+    <circle cx="118" cy="172" r="12" fill="#121212" stroke="#1ed760" stroke-width="4" />
+    <circle cx="310" cy="172" r="12" fill="#121212" stroke="#1ed760" stroke-width="4" />
+
+    <!-- Geometric brand stripes & emblem inside bag -->
+    <rect x="66" y="274" width="164" height="20" rx="10" fill="#ffffff" fill-opacity="0.9" />
+    <rect x="66" y="316" width="110" height="14" rx="7" fill="#a7f3d0" fill-opacity="0.55" />
+
+    <!-- Crisp 2D accent badge -->
+    <rect x="66" y="388" width="296" height="92" rx="18" fill="#121212" fill-opacity="0.52" stroke="#1ed760" stroke-opacity="0.4" stroke-width="3" />
+    <circle cx="116" cy="434" r="20" fill="#1ed760" />
+    <path d="M 107 434 L 114 441 L 126 427" stroke="#121212" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="156" y="420" width="124" height="12" rx="6" fill="#ffffff" fill-opacity="0.85" />
+    <rect x="156" y="442" width="84" height="10" rx="5" fill="#a7f3d0" fill-opacity="0.55" />
+  </g>
+
+  <!-- Minimal geometric accent bar (bottom-left) -->
+  <path d="M 136 900 H 320 M 136 926 H 246" stroke="#ffffff" stroke-opacity="0.32" stroke-width="7" stroke-linecap="round" />
+</svg>

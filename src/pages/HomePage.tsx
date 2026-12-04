@@ -1,6 +1,7 @@
 import { ArrowRight, Download, MapPin, Play } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ProjectGrid } from '../components/projects/ProjectGrid';
+import { SideProjectsSection } from '../components/projects/SideProjectsSection';
 import { PageMeta } from '../components/seo/PageMeta';
 import { GenreCard } from '../components/skills/GenreCard';
 import { PillButton } from '../components/ui/PillButton';
@@ -8,6 +9,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { experiences } from '../data/experience';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
+import { sideProjects } from '../data/sideProjects';
 import { skillGenres, skills } from '../data/skills';
 import { uiText } from '../data/ui';
 
@@ -134,6 +136,9 @@ export function HomePage() {
 
         <ProjectGrid items={displayProjects} />
       </section>
+
+      {/* Side Projects */}
+      <SideProjectsSection items={sideProjects} showLinkToProjects />
 
       {/* Top Genres (Skills preview) */}
       <section aria-labelledby="home-genres-heading">

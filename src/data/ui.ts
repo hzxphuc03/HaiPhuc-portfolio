@@ -26,6 +26,7 @@ export const uiText = {
     sending: { vi: 'Đang gửi...', en: 'Sending...' },
     resetFilters: { vi: 'Xóa bộ lọc', en: 'Reset filters' },
     openProject: { vi: 'Mở chi tiết dự án', en: 'Open project details' },
+    visitSite: { vi: 'Mở trang web', en: 'Visit live app' },
   },
   home: {
     availableBadge: { vi: 'Sẵn sàng trao đổi & kết nối', en: 'Open to opportunities' },
@@ -76,6 +77,15 @@ export const uiText = {
       vi: 'Dữ liệu mẫu — chỉnh sửa tại src/data/projects.ts',
       en: 'Placeholder data — edit in src/data/projects.ts',
     },
+  },
+  sideProjects: {
+    title: { vi: 'Side Projects', en: 'Side Projects' },
+    subtitle: {
+      vi: 'Các sản phẩm cá nhân & thử nghiệm web đang chạy trực tiếp.',
+      en: 'Live personal products, utilities, and web experiments.',
+    },
+    count: (count: number, locale: Locale) =>
+      locale === 'vi' ? `${count} sản phẩm` : `${count} ${count === 1 ? 'live app' : 'live apps'}`,
   },
   skills: {
     title: { vi: 'Kỹ năng & Công nghệ', en: 'Skills & Stack' },

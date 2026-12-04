@@ -43,6 +43,21 @@ export interface Project {
   }[];
 }
 
+export type SideProjectIcon = 'shop' | 'sparkles' | 'upscale' | 'film' | 'globe';
+
+export interface SideProject {
+  id: string;
+  title: LocalizedString;
+  tagline: LocalizedString;
+  description: LocalizedString;
+  category: LocalizedString;
+  href: string;
+  accentColor: string;
+  icon: SideProjectIcon;
+  image?: string;
+  badge?: LocalizedString;
+}
+
 export type SkillGenreId = 'frontend' | 'mobile' | 'creative' | 'devops';
 export type SkillLevel = 'core' | 'proficient' | 'familiar';
 

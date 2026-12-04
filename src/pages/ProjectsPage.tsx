@@ -1,11 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { ProjectGrid } from '../components/projects/ProjectGrid';
+import { SideProjectsSection } from '../components/projects/SideProjectsSection';
 import { PageMeta } from '../components/seo/PageMeta';
 import { GenreChip } from '../components/ui/GenreChip';
 import { PillButton } from '../components/ui/PillButton';
 import { SearchInput } from '../components/ui/SearchInput';
 import { useLanguage } from '../context/LanguageContext';
 import { projects } from '../data/projects';
+import { sideProjects } from '../data/sideProjects';
 import { categoryLabels, uiText } from '../data/ui';
 import type { ProjectCategory } from '../types/portfolio';
 
@@ -13,8 +16,15 @@ type FilterValue = 'all' | ProjectCategory;
 
 export function ProjectsPage() {
   const { locale, t } = useLanguage();
+  const { hash } = useLocation();
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<FilterValue>('all');
+
+  useEffect(() => {
+    if (hash === '#side-projects') {
+      document.getElementById('side-projects')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [hash]);
 
   const availableCategories = useMemo(() => {
     const unique = new Set<ProjectCategory>(projects.map((p) => p.category));
@@ -117,6 +127,11 @@ export function ProjectsPage() {
           </PillButton>
         </div>
       )}
+
+      {/* Side Projects */}
+      <div className="border-t border-white/5 pt-8">
+        <SideProjectsSection id="side-projects" items={sideProjects} />
+      </div>
     </div>
   );
 }

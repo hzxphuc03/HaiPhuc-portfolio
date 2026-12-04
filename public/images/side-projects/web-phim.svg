@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4c3575" />
+      <stop offset="55%" stop-color="#2c1f45" />
+      <stop offset="100%" stop-color="#141218" />
+    </linearGradient>
+    <clipPath id="clapperClip">
+      <rect x="440" y="216" width="720" height="92" rx="18" />
+    </clipPath>
+  </defs>
+
+  <!-- Flat Spotify-style duotone base -->
+  <rect width="1600" height="1000" fill="url(#bg)" />
+
+  <!-- Subtle geometric vinyl arcs matching CoverArt -->
+  <g stroke="#ffffff" stroke-opacity="0.1" stroke-width="3">
+    <circle cx="1360" cy="180" r="330" />
+    <circle cx="1360" cy="180" r="230" />
+    <circle cx="1360" cy="180" r="130" />
+  </g>
+
+  <!-- Subtle flat cinema film reel silhouette (top-right depth) -->
+  <g transform="translate(1150 320)" opacity="0.28">
+    <circle cx="0" cy="0" r="150" fill="#181224" stroke="#ddd6fe" stroke-width="4" />
+    <circle cx="0" cy="-68" r="26" fill="#4c3575" />
+    <circle cx="65" cy="-21" r="26" fill="#4c3575" />
+    <circle cx="40" cy="55" r="26" fill="#4c3575" />
+    <circle cx="-40" cy="55" r="26" fill="#4c3575" />
+    <circle cx="-65" cy="-21" r="26" fill="#4c3575" />
+    <circle cx="0" cy="0" r="24" fill="#ddd6fe" />
+  </g>
+
+  <!-- Main Flat 2D Cinema Clapperboard & Player Screen -->
+  <g transform="rotate(-3 800 520)">
+    <!-- Flat offset shadow -->
+    <rect x="462" y="334" width="720" height="456" rx="28" fill="#0d0a14" fill-opacity="0.55" />
+
+    <!-- Main player slate body -->
+    <rect x="440" y="312" width="720" height="456" rx="28" fill="#1c162b" stroke="#c4b5fd" stroke-opacity="0.6" stroke-width="5" />
+
+    <!-- Left & Right film-strip sprocket holes -->
+    <g fill="#c4b5fd" fill-opacity="0.24">
+      <rect x="470" y="366" width="24" height="18" rx="4" />
+      <rect x="470" y="422" width="24" height="18" rx="4" />
+      <rect x="470" y="478" width="24" height="18" rx="4" />
+      <rect x="470" y="534" width="24" height="18" rx="4" />
+      <rect x="470" y="590" width="24" height="18" rx="4" />
+      <rect x="470" y="646" width="24" height="18" rx="4" />
+      <rect x="470" y="702" width="24" height="18" rx="4" />
+
+      <rect x="1106" y="366" width="24" height="18" rx="4" />
+      <rect x="1106" y="422" width="24" height="18" rx="4" />
+      <rect x="1106" y="478" width="24" height="18" rx="4" />
+      <rect x="1106" y="534" width="24" height="18" rx="4" />
+      <rect x="1106" y="590" width="24" height="18" rx="4" />
+      <rect x="1106" y="646" width="24" height="18" rx="4" />
+      <rect x="1106" y="702" width="24" height="18" rx="4" />
+    </g>
+
+    <!-- Inner widescreen viewport -->
+    <rect x="524" y="364" width="552" height="312" rx="18" fill="#120f1c" stroke="#a78bfa" stroke-opacity="0.32" stroke-width="3" />
+
+    <!-- Flat geometric cinema play button -->
+    <circle cx="800" cy="520" r="88" fill="#8b5cf6" fill-opacity="0.18" />
+    <circle cx="800" cy="520" r="64" fill="#8b5cf6" />
+    <path d="M 782 488 L 836 520 L 782 552 Z" fill="#ffffff" />
+
+    <!-- Flat timeline scrubber bar -->
+    <rect x="524" y="708" width="552" height="12" rx="6" fill="#ffffff" fill-opacity="0.14" />
+    <rect x="524" y="708" width="248" height="12" rx="6" fill="#1ed760" />
+    <circle cx="772" cy="714" r="10" fill="#ffffff" />
+
+    <!-- Hinged flat 2D clapper bar -->
+    <g transform="rotate(-7.5 456 312)">
+      <rect x="440" y="216" width="720" height="92" rx="18" fill="#2c1f45" stroke="#c4b5fd" stroke-opacity="0.65" stroke-width="5" />
+      <g clip-path="url(#clapperClip)">
+        <polygon points="516,210 578,210 544,314 482,314" fill="#a78bfa" fill-opacity="0.45" />
+        <polygon points="646,210 708,210 674,314 612,314" fill="#a78bfa" fill-opacity="0.45" />
+        <polygon points="776,210 838,210 804,314 742,314" fill="#a78bfa" fill-opacity="0.45" />
+        <polygon points="906,210 968,210 934,314 872,314" fill="#a78bfa" fill-opacity="0.45" />
+        <polygon points="1036,210 1098,210 1064,314 1002,314" fill="#a78bfa" fill-opacity="0.45" />
+      </g>
+      <circle cx="472" cy="262" r="9" fill="#ddd6fe" />
+    </g>
+  </g>
+
+  <!-- Minimal geometric accent bar (bottom-left) -->
+  <path d="M 136 900 H 320 M 136 926 H 246" stroke="#ffffff" stroke-opacity="0.32" stroke-width="7" stroke-linecap="round" />
+</svg>
