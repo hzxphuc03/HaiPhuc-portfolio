@@ -15,10 +15,10 @@ export function GenreChip({
 }: GenreChipProps) {
   const interactive = Boolean(onClick);
   const baseClass = [
-    'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[14px] leading-none transition-colors duration-150 select-none',
+    'inline-flex items-center gap-2 rounded-[2px] border px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.9px] leading-none transition-colors duration-200 select-none',
     active
-      ? 'bg-text-primary text-bg-base font-bold'
-      : 'bg-surface-interactive text-text-secondary font-normal hover:bg-surface-hover hover:text-text-primary',
+      ? 'border-ink bg-ink text-canvas'
+      : 'border-outline-strong bg-glass text-muted-bright hover:border-ink hover:bg-ink hover:text-canvas',
     interactive ? 'cursor-pointer' : '',
     className,
   ].join(' ');
@@ -28,7 +28,9 @@ export function GenreChip({
       <span className={baseClass}>
         <span>{label}</span>
         {typeof count === 'number' && (
-          <span className="text-[12px] opacity-75">{count}</span>
+          <span className="text-[10px] opacity-70">
+            [{String(count).padStart(2, '0')}]
+          </span>
         )}
       </span>
     );
@@ -43,7 +45,9 @@ export function GenreChip({
     >
       <span>{label}</span>
       {typeof count === 'number' && (
-        <span className="text-[12px] opacity-75">{count}</span>
+        <span className="text-[10px] opacity-70">
+          [{String(count).padStart(2, '0')}]
+        </span>
       )}
     </button>
   );

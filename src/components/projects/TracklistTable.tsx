@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, Play } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { uiText } from '../../data/ui';
@@ -18,19 +18,20 @@ export function TracklistTable({ tracks }: TracklistTableProps) {
   };
 
   return (
-    <div className="overflow-hidden rounded-[8px] bg-bg-base/45">
+    <div className="border-y border-outline-strong bg-glass-strong/80 backdrop-blur-md">
       {/* Header Row */}
-      <div className="grid grid-cols-[36px_1fr_auto] items-center gap-3 border-b border-surface-elevated px-4 py-2.5 text-[12px] font-bold uppercase tracking-[1px] text-text-muted md:grid-cols-[44px_1fr_150px_140px]">
-        <span className="text-center">#</span>
+      <div className="grid grid-cols-[36px_1fr_auto] items-center gap-3 border-b border-outline-strong px-4 py-3 font-mono text-[10.5px] font-bold uppercase tracking-[1.4px] text-muted md:grid-cols-[48px_1fr_160px_160px]">
+        <span>#</span>
         <span>{t(uiText.projects.colTitle)}</span>
         <span className="hidden md:block">{t(uiText.projects.colCategory)}</span>
         <span className="text-right">{t(uiText.projects.colImpact)}</span>
       </div>
 
-      {/* Track Rows */}
-      <div role="list" className="divide-y divide-surface-elevated/60">
+      {/* Specification Rows */}
+      <div role="list" className="divide-y divide-outline">
         {tracks.map((track) => {
           const isOpen = expandedId === track.id;
+          const numStr = String(track.number).padStart(2, '0');
 
           return (
             <div key={track.id} role="listitem">
@@ -39,65 +40,68 @@ export function TracklistTable({ tracks }: TracklistTableProps) {
                 aria-expanded={isOpen}
                 onClick={() => toggleTrack(track.id)}
                 className={[
-                  'group grid w-full grid-cols-[36px_1fr_auto] items-center gap-3 px-4 py-3 text-left transition-colors cursor-pointer md:grid-cols-[44px_1fr_150px_140px]',
+                  'group grid w-full grid-cols-[36px_1fr_auto] items-center gap-3 px-4 py-4 text-left transition-colors duration-200 cursor-pointer md:grid-cols-[48px_1fr_160px_160px]',
                   isOpen
-                    ? 'bg-surface-hover/90 text-text-primary'
-                    : 'hover:bg-surface-interactive/80 text-text-primary',
+                    ? 'bg-ink text-canvas'
+                    : 'text-ink hover:bg-surface-high',
                 ].join(' ')}
               >
-                {/* Track number / play indicator */}
-                <span className="flex items-center justify-center text-[14px] font-semibold">
-                  {isOpen ? (
-                    <Play size={14} fill="currentColor" className="text-accent" />
-                  ) : (
-                    <>
-                      <span className="text-text-muted group-hover:hidden">
-                        {track.number}
-                      </span>
-                      <Play
-                        size={14}
-                        fill="currentColor"
-                        className="hidden text-text-primary group-hover:block"
-                      />
-                    </>
-                  )}
+                <span
+                  className={[
+                    'font-mono text-[12px] font-bold',
+                    isOpen ? 'text-canvas/70' : 'text-muted',
+                  ].join(' ')}
+                >
+                  {numStr}
                 </span>
 
-                {/* Title + mobile domain */}
                 <div className="min-w-0">
-                  <p
-                    className={[
-                      'truncate text-[14px] sm:text-[15px] leading-snug',
-                      isOpen ? 'font-bold text-accent' : 'font-semibold text-text-primary',
-                    ].join(' ')}
-                  >
+                  <p className="truncate font-edgy text-[15px] font-bold leading-snug sm:text-[16px]">
                     {t(track.title)}
                   </p>
-                  <p className="mt-0.5 text-[12px] text-text-muted md:hidden">
+                  <p
+                    className={[
+                      'mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.8px] md:hidden',
+                      isOpen ? 'text-canvas/70' : 'text-muted',
+                    ].join(' ')}
+                  >
                     {t(track.category)}
                   </p>
                 </div>
 
-                {/* Category pill (desktop) */}
                 <div className="hidden md:block">
-                  <span className="inline-block rounded-full bg-surface-interactive px-2.5 py-1 text-[12px] text-text-secondary">
+                  <span
+                    className={[
+                      'inline-block rounded-[2px] border px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.8px]',
+                      isOpen
+                        ? 'border-canvas/35 text-canvas/85'
+                        : 'border-outline text-muted-bright',
+                    ].join(' ')}
+                  >
                     {t(track.category)}
                   </span>
                 </div>
 
-                {/* Impact + expand icon */}
-                <div className="flex items-center justify-end gap-2">
-                  <span className="text-[12px] font-bold text-text-secondary sm:text-[13px]">
+                <div className="flex items-center justify-end gap-3">
+                  <span
+                    className={[
+                      'font-mono text-[11.5px] font-bold uppercase tracking-[0.6px]',
+                      isOpen ? 'text-canvas' : 'text-muted-bright',
+                    ].join(' ')}
+                  >
                     {t(track.impact)}
                   </span>
-                  <ChevronDown
-                    size={16}
+                  <span
                     aria-hidden="true"
                     className={[
-                      'shrink-0 text-text-muted transition-transform duration-200',
-                      isOpen ? 'rotate-180 text-accent' : '',
+                      'grid h-6 w-6 shrink-0 place-items-center rounded-[2px] border',
+                      isOpen
+                        ? 'border-canvas/40 text-canvas'
+                        : 'border-outline-strong text-muted-bright group-hover:border-ink group-hover:text-ink',
                     ].join(' ')}
-                  />
+                  >
+                    {isOpen ? <Minus size={12} /> : <Plus size={12} />}
+                  </span>
                 </div>
               </button>
 
@@ -107,23 +111,23 @@ export function TracklistTable({ tracks }: TracklistTableProps) {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2, ease: 'easeOut' }}
-                    className="overflow-hidden bg-surface-elevated/45"
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden border-t border-outline bg-surface/80"
                   >
-                    <div className="grid gap-3 px-4 py-3.5 pl-12 text-[14px] leading-relaxed md:grid-cols-2 md:pl-16">
-                      <div>
-                        <p className="text-[11px] font-bold uppercase tracking-[1.2px] text-warning">
-                          {t(uiText.projects.challengeLabel)}
+                    <div className="grid gap-5 px-4 py-5 text-[14px] leading-relaxed md:grid-cols-2 md:divide-x md:divide-outline md:pl-16">
+                      <div className="md:pr-5">
+                        <p className="font-mono text-[10.5px] font-bold uppercase tracking-[1.4px] text-muted">
+                          // {t(uiText.projects.challengeLabel)}
                         </p>
-                        <p className="mt-1 text-text-secondary">
+                        <p className="mt-2 text-muted-bright">
                           {t(track.challenge)}
                         </p>
                       </div>
-                      <div>
-                        <p className="text-[11px] font-bold uppercase tracking-[1.2px] text-accent">
-                          {t(uiText.projects.solutionLabel)}
+                      <div className="md:pl-5">
+                        <p className="font-mono text-[10.5px] font-bold uppercase tracking-[1.4px] text-ink">
+                          // {t(uiText.projects.solutionLabel)}
                         </p>
-                        <p className="mt-1 text-text-primary">
+                        <p className="mt-2 text-ink">
                           {t(track.solution)}
                         </p>
                       </div>

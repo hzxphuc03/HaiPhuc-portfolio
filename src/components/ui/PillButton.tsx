@@ -32,25 +32,26 @@ export type PillButtonProps = ButtonVariantProps | AnchorVariantProps | RouterLi
 
 const variantStyles: Record<PillButtonVariant, string> = {
   accent:
-    'bg-accent text-black hover:bg-accent-strong active:scale-[0.98] shadow-medium',
-  dark: 'bg-surface-interactive text-text-primary hover:bg-surface-hover active:scale-[0.98]',
+    'bg-ink text-canvas border border-ink hover:opacity-88 active:scale-[0.985]',
+  dark:
+    'bg-glass text-ink border border-outline-strong hover:bg-ink hover:text-canvas hover:border-ink active:scale-[0.985]',
   'dark-large':
-    'bg-surface text-text-primary hover:bg-surface-elevated active:scale-[0.98] shadow-medium',
+    'bg-surface text-ink border border-outline-strong hover:bg-ink hover:text-canvas hover:border-ink active:scale-[0.985]',
   outlined:
-    'bg-transparent text-text-primary border border-border-strong hover:border-text-primary hover:bg-surface-interactive/60 active:scale-[0.98]',
+    'bg-transparent text-ink border border-outline-strong hover:bg-ink hover:text-canvas hover:border-ink active:scale-[0.985]',
   light:
-    'bg-surface-light text-surface hover:bg-white active:scale-[0.98]',
+    'bg-ink text-canvas border border-ink hover:opacity-88 active:scale-[0.985]',
 };
 
 const sizeStyles: Record<PillButtonSize, string> = {
-  sm: 'px-3.5 py-2 text-[12px] gap-1.5',
-  md: 'px-4 py-2.5 text-[14px] gap-2',
-  lg: 'px-7 py-3.5 text-[14px] gap-2',
+  sm: 'px-3.5 py-2 text-[11px] gap-1.5',
+  md: 'px-5 py-3 text-[12px] gap-2',
+  lg: 'px-7 py-3.5 text-[12.5px] gap-2.5',
 };
 
 export function PillButton(props: PillButtonProps) {
   const {
-    variant = 'dark',
+    variant = 'outlined',
     size = 'md',
     uppercase = true,
     icon,
@@ -59,22 +60,25 @@ export function PillButton(props: PillButtonProps) {
   } = props;
 
   const baseClass = [
-    'inline-flex items-center justify-center font-bold leading-none transition-all duration-150 cursor-pointer select-none whitespace-nowrap',
-    variant === 'accent' || variant === 'dark-large' || variant === 'light'
-      ? 'rounded-[500px]'
-      : 'rounded-full',
-    uppercase ? 'uppercase tracking-[1.4px]' : 'tracking-[0.14px]',
+    'group relative inline-flex items-center justify-center overflow-hidden rounded-[2px] font-mono font-bold leading-none transition-all duration-200 cursor-pointer select-none whitespace-nowrap disabled:opacity-50 disabled:pointer-events-none',
+    uppercase ? 'uppercase tracking-[1.2px]' : 'tracking-[0.2px]',
     variantStyles[variant],
     sizeStyles[size],
     className,
   ].join(' ');
 
+  const sheen =
+    variant === 'accent' || variant === 'light' ? (
+      <span className="contact-button-sheen" aria-hidden="true" />
+    ) : null;
+
   if (props.as === 'a') {
     const { as: _as, variant: _v, size: _s, uppercase: _u, icon: _i, className: _c, children: _ch, ...rest } = props;
     return (
       <a className={baseClass} {...rest}>
-        {icon && <span className="shrink-0">{icon}</span>}
-        <span>{children}</span>
+        {sheen}
+        {icon && <span className="relative z-10 shrink-0">{icon}</span>}
+        <span className="relative z-10">{children}</span>
       </a>
     );
   }
@@ -83,8 +87,9 @@ export function PillButton(props: PillButtonProps) {
     const { as: _as, variant: _v, size: _s, uppercase: _u, icon: _i, className: _c, children: _ch, ...rest } = props;
     return (
       <Link className={baseClass} {...rest}>
-        {icon && <span className="shrink-0">{icon}</span>}
-        <span>{children}</span>
+        {sheen}
+        {icon && <span className="relative z-10 shrink-0">{icon}</span>}
+        <span className="relative z-10">{children}</span>
       </Link>
     );
   }
@@ -92,8 +97,9 @@ export function PillButton(props: PillButtonProps) {
   const { as: _as, variant: _v, size: _s, uppercase: _u, icon: _i, className: _c, children: _ch, ...rest } = props;
   return (
     <button type="button" className={baseClass} {...rest}>
-      {icon && <span className="shrink-0">{icon}</span>}
-      <span>{children}</span>
+      {sheen}
+      {icon && <span className="relative z-10 shrink-0">{icon}</span>}
+      <span className="relative z-10">{children}</span>
     </button>
   );
 }

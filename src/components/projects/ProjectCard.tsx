@@ -1,37 +1,37 @@
-import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
-import { usePlayer } from '../../context/PlayerContext';
-import { categoryLabels, uiText } from '../../data/ui';
+import { categoryLabels, statusLabels, uiText } from '../../data/ui';
 import type { Project } from '../../types/portfolio';
-import { CoverArt } from '../ui/CoverArt';
-import { PlayButton } from '../ui/PlayButton';
+import { TiltCard } from '../soty/MotionPrimitives';
+import { useScrollDirector } from '../soty/ScrollDirector';
 
 interface ProjectCardProps {
   project: Project;
+  index: number;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, index }: ProjectCardProps) {
   const navigate = useNavigate();
   const { t } = useLanguage();
-  const { selectProject } = usePlayer();
+  const { setCursor, resetCursor } = useScrollDirector();
 
   const title = t(project.title);
   const subtitle = t(project.subtitle);
+  const indexLabel = String(index + 1).padStart(2, '0');
   const visibleTech = project.techStack.slice(0, 3);
   const extraCount = project.techStack.length - visibleTech.length;
 
   const handleOpen = () => {
-    selectProject(project);
     navigate(`/projects/${project.slug}`);
   };
 
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, ease: 'easeOut' }}
+    <TiltCard
+      maxTilt={6}
+      role="link"
+      tabIndex={0}
+      ariaLabel={`${t(uiText.actions.openProject)}: ${title}`}
       onClick={handleOpen}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -39,54 +39,71 @@ export function ProjectCard({ project }: ProjectCardProps) {
           handleOpen();
         }
       }}
-      role="link"
-      tabIndex={0}
-      aria-label={`${t(uiText.actions.openProject)}: ${title}`}
-      className="group relative flex flex-col rounded-[8px] bg-surface-interactive/60 p-3.5 transition-all duration-200 hover:bg-surface-elevated hover:shadow-medium cursor-pointer focus-visible:ring-2 focus-visible:ring-accent"
+      onMouseEnter={() => setCursor('VIEW ↗', 'label')}
+      onMouseLeave={resetCursor}
+      className="monolith-card group cursor-pointer focus-visible:outline-2 focus-visible:outline-ink"
     >
-      <div className="relative mb-3.5">
-        <CoverArt
-          src={project.coverImage}
-          alt={title}
-          accentColor={project.accentColor}
-          badgeText={t(categoryLabels[project.category])}
-          titleHint={title}
-        />
+      {/* Card Header */}
+      <div className="flex items-center justify-between gap-3">
+        <span className="font-mono text-[10.5px] font-bold tracking-[1.6px] text-muted-bright">
+          {indexLabel} // {t(categoryLabels[project.category]).toUpperCase()}
+        </span>
+        <span
+          aria-hidden="true"
+          className="grid h-8 w-8 place-items-center rounded-[2px] border border-outline-strong text-ink transition-all duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:border-ink group-hover:bg-ink group-hover:text-canvas"
+        >
+          <ArrowUpRight size={15} />
+        </span>
+      </div>
 
-        <div className="pointer-events-none absolute bottom-2 right-2 translate-y-2 opacity-0 transition-all duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
-          <PlayButton
-            size="md"
-            label={`${t(uiText.actions.openProject)}: ${title}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              handleOpen();
-            }}
-          />
+      {/* Architectural Monochrome Specimen Plate */}
+      <div className="specimen-plate" aria-hidden="true">
+        <div className="specimen-grid" />
+        <div className="specimen-corners">
+          <span>+</span>
+          <span>+</span>
+        </div>
+        <span className="specimen-num">{indexLabel}</span>
+        <div className="specimen-meta">
+          <span>STATUS // {t(statusLabels[project.status])}</span>
+          <span>{project.period}</span>
         </div>
       </div>
 
-      <h3 className="truncate text-[16px] font-bold leading-snug text-text-primary">
-        {title}
-      </h3>
-      <p className="mt-1 line-clamp-2 min-h-[2.5rem] text-[14px] leading-snug text-text-muted">
-        {subtitle}
-      </p>
+      {/* Copy */}
+      <div className="flex flex-1 flex-col">
+        <h3 className="font-heading text-[20px] font-bold leading-snug tracking-[-0.02em] text-ink uppercase">
+          {title}
+        </h3>
+        <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-muted-bright">
+          {subtitle}
+        </p>
 
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        {visibleTech.map((tech) => (
-          <span
-            key={tech}
-            className="rounded-[4px] bg-bg-base/70 px-2 py-0.5 text-[11px] font-semibold text-text-secondary"
-          >
-            {tech}
-          </span>
-        ))}
-        {extraCount > 0 && (
-          <span className="rounded-[4px] bg-bg-base/70 px-1.5 py-0.5 text-[11px] font-semibold text-text-muted">
-            +{extraCount}
-          </span>
-        )}
+        {/* Tech tags */}
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {visibleTech.map((tech) => (
+            <span
+              key={tech}
+              className="rounded-[2px] border border-outline px-2 py-1 font-mono text-[10px] uppercase tracking-[0.6px] text-muted"
+            >
+              {tech}
+            </span>
+          ))}
+          {extraCount > 0 && (
+            <span className="rounded-[2px] border border-outline px-2 py-1 font-mono text-[10px] text-muted">
+              +{extraCount}
+            </span>
+          )}
+        </div>
       </div>
-    </motion.article>
+
+      {/* Footer CTA Strip */}
+      <div className="mt-auto border-t border-outline pt-4">
+        <span className="project-visit-btn w-full">
+          <span>{t(uiText.actions.openProject)}</span>
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </span>
+      </div>
+    </TiltCard>
   );
 }

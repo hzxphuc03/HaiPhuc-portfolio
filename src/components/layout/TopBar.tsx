@@ -1,102 +1,179 @@
-import { ChevronLeft, ChevronRight, Download, Globe } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion, useSpring } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+import { useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
+import { useTheme } from '../../context/ThemeContext';
 import { profile } from '../../data/profile';
 import { uiText } from '../../data/ui';
-import { PillButton } from '../ui/PillButton';
+import { Magnetic } from '../soty/MotionPrimitives';
+import { useScrollDirector } from '../soty/ScrollDirector';
+import { GitHubIcon } from '../ui/SocialIcons';
+import { navItems } from './navItems';
 
 export function TopBar() {
-  const navigate = useNavigate();
-  const { locale, setLocale, t } = useLanguage();
+  const { pathname } = useLocation();
+  const { locale, toggleLocale, t } = useLanguage();
+  const { isLight, toggleTheme } = useTheme();
+  const { scrollProgress, scrollPercent, isReducedMotion, setCursor, resetCursor } =
+    useScrollDirector();
+  const [menuOpenPath, setMenuOpenPath] = useState<string | null>(null);
+  const menuOpen = menuOpenPath === pathname;
+
+  const scaleX = useSpring(scrollProgress, {
+    stiffness: 520,
+    damping: 46,
+    restDelta: 0.001,
+  });
+
+  const isRouteActive = (to: string, end: boolean) => {
+    if (end) return pathname === to;
+    return pathname === to || pathname.startsWith(`${to}/`);
+  };
 
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 bg-surface/90 px-4 backdrop-blur-md lg:px-6">
-      {/* Left: History buttons (Desktop) / Compact Brand (Mobile) */}
-      <div className="flex items-center gap-2">
-        <div className="hidden lg:flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            aria-label={t(uiText.nav.goBack)}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-bg-base/80 text-text-secondary hover:bg-surface-hover hover:text-text-primary transition-colors cursor-pointer"
-          >
-            <ChevronLeft size={18} />
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate(1)}
-            aria-label={t(uiText.nav.goForward)}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-bg-base/80 text-text-secondary hover:bg-surface-hover hover:text-text-primary transition-colors cursor-pointer"
-          >
-            <ChevronRight size={18} />
-          </button>
-        </div>
-
-        <Link to="/" className="flex items-center gap-2.5 lg:hidden">
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-interactive"
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
-              <rect x="3" y="10" width="3.5" height="10" rx="1.75" fill="#1ed760" />
-              <rect x="10.25" y="4" width="3.5" height="16" rx="1.75" fill="#1ed760" />
-              <rect x="17.5" y="7" width="3.5" height="13" rx="1.75" fill="#ffffff" />
-            </svg>
-          </span>
-          <span className="text-[14px] font-bold text-text-primary">
-            {profile.shortName}
-          </span>
+    <header className="topbar">
+      <div className="topbar-inner">
+        <Link
+          to="/"
+          className="wordmark"
+          onMouseEnter={() => setCursor('HOME', 'label')}
+          onMouseLeave={resetCursor}
+        >
+          <span className="wordmark-dot" aria-hidden="true" />
+          <span>always.haiphuc</span>
         </Link>
-      </div>
 
-      {/* Right: Language Switcher + Quick CV Download */}
-      <div className="flex items-center gap-2.5">
-        <div
-          role="group"
-          aria-label="Language switcher"
-          className="inline-flex items-center rounded-full bg-surface-interactive p-1"
-        >
-          <Globe size={14} aria-hidden="true" className="ml-2 mr-1 text-text-muted hidden xs:inline" />
+        {/* Desktop Route Navigation */}
+        <nav aria-label="Main navigation" className="topbar-nav hidden md:flex">
+          {navItems.map((item) => {
+            const active = isRouteActive(item.to, item.end);
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={active ? 'nav-active' : undefined}
+              >
+                <span>{t(uiText.nav[item.key])}</span>
+                {active && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    className="nav-active-indicator"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
+              </NavLink>
+            );
+          })}
+        </nav>
+
+        <div className="topbar-actions">
+          <span className="scroll-readout hidden sm:inline-block" aria-hidden="true">
+            {String(scrollPercent).padStart(2, '0')}%
+          </span>
+
           <button
             type="button"
-            onClick={() => setLocale('vi')}
-            aria-pressed={locale === 'vi'}
-            className={[
-              'rounded-full px-2.5 py-1 text-[12px] font-bold transition-colors cursor-pointer',
-              locale === 'vi'
-                ? 'bg-text-primary text-bg-base'
-                : 'text-text-muted hover:text-text-primary',
-            ].join(' ')}
+            onClick={toggleLocale}
+            aria-label={locale === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
+            className="topbar-control-btn"
+            onMouseEnter={() => setCursor('LANG', 'label')}
+            onMouseLeave={resetCursor}
           >
-            VI
+            {locale.toUpperCase()}
           </button>
+
           <button
             type="button"
-            onClick={() => setLocale('en')}
-            aria-pressed={locale === 'en'}
-            className={[
-              'rounded-full px-2.5 py-1 text-[12px] font-bold transition-colors cursor-pointer',
-              locale === 'en'
-                ? 'bg-text-primary text-bg-base'
-                : 'text-text-muted hover:text-text-primary',
-            ].join(' ')}
+            onClick={toggleTheme}
+            aria-label={t(uiText.theme.toggleLabel)}
+            className="topbar-control-btn"
+            onMouseEnter={() => setCursor('THEME', 'label')}
+            onMouseLeave={resetCursor}
           >
-            EN
+            <span aria-hidden="true">{isLight ? '☀' : '☾'}</span>
+          </button>
+
+          <Magnetic strength={6}>
+            <a
+              className="topbar-control-btn"
+              href={profile.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              onMouseEnter={() => setCursor('GITHUB ↗', 'label')}
+              onMouseLeave={resetCursor}
+            >
+              <GitHubIcon size={15} />
+            </a>
+          </Magnetic>
+
+          {/* Mobile Menu Button (< 768px) */}
+          <button
+            type="button"
+            onClick={() => setMenuOpenPath((prev) => (prev === pathname ? null : pathname))}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? t(uiText.nav.menuClose) : t(uiText.nav.menuOpen)}
+            className="topbar-control-btn md:hidden"
+          >
+            {menuOpen ? <X size={16} /> : <Menu size={16} />}
           </button>
         </div>
-
-        <PillButton
-          as="a"
-          href={profile.cvUrl[locale]}
-          download
-          variant="outlined"
-          size="sm"
-          icon={<Download size={14} />}
-          className="hidden sm:inline-flex"
-        >
-          {t(uiText.actions.downloadCv)}
-        </PillButton>
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            aria-label="Mobile navigation"
+            initial={isReducedMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={isReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-outline bg-glass-strong backdrop-blur-xl md:hidden"
+          >
+            <div className="mx-auto flex max-w-[1160px] flex-col divide-y divide-outline px-4 py-2">
+              {navItems.map((item, idx) => {
+                const active = isRouteActive(item.to, item.end);
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    onClick={() => setMenuOpenPath(null)}
+                    className={[
+                      'flex items-center justify-between py-3.5 font-mono text-[12px] font-bold uppercase tracking-[1.2px] transition-colors',
+                      active ? 'text-ink' : 'text-muted hover:text-ink',
+                    ].join(' ')}
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="text-[10px] text-muted">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span>{t(uiText.nav[item.key])}</span>
+                    </span>
+                    {active && (
+                      <span
+                        className="h-2 w-2 bg-ink"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </NavLink>
+                );
+              })}
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+
+      {!isReducedMotion && (
+        <motion.div
+          className="scroll-progress-bar"
+          style={{ scaleX }}
+          aria-hidden="true"
+        />
+      )}
     </header>
   );
 }

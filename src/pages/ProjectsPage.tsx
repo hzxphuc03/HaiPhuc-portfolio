@@ -55,28 +55,27 @@ export function ProjectsPage() {
   }, [activeCategory, query]);
 
   return (
-    <div className="space-y-6">
+    <div className="page-shell space-y-10">
       <PageMeta
         title={t(uiText.nav.projects)}
         description={t(uiText.projects.subtitle)}
       />
 
-      <header className="space-y-2">
-        <div className="flex flex-wrap items-baseline gap-3">
-          <h1 className="text-[24px] sm:text-[28px] font-bold leading-tight text-text-primary">
-            {t(uiText.projects.title)}
-          </h1>
-          <span className="rounded-full bg-surface-interactive px-3 py-1 text-[12px] font-bold text-text-secondary">
+      <header className="border-b border-outline-strong pb-7">
+        <span className="chapter-code">{t(uiText.projects.eyebrow)}</span>
+        <div className="chapter-title-row">
+          <h1 className="chapter-title">{t(uiText.projects.title)}</h1>
+          <span className="rounded-[2px] border border-outline-strong bg-glass px-3 py-1 font-mono text-[11px] font-bold tracking-[1px] text-ink">
             {uiText.projects.releaseCount(projects.length, locale)}
           </span>
         </div>
-        <p className="text-[14px] text-text-muted">
+        <p className="mt-3 max-w-[680px] text-[14.5px] leading-relaxed text-muted-bright">
           {t(uiText.projects.subtitle)}
         </p>
       </header>
 
-      {/* Search + Category Filter Pills */}
-      <div className="flex flex-col gap-3.5">
+      {/* Search + Category Filters */}
+      <div className="flex flex-col gap-4">
         <SearchInput
           value={query}
           onChange={setQuery}
@@ -107,17 +106,17 @@ export function ProjectsPage() {
       {filteredProjects.length > 0 ? (
         <ProjectGrid items={filteredProjects} />
       ) : (
-        <div className="flex flex-col items-center justify-center rounded-[8px] bg-bg-base/50 px-6 py-14 text-center">
-          <p className="text-[18px] font-bold text-text-primary">
+        <div className="flex flex-col items-center justify-center rounded-[2px] border border-outline-strong bg-glass-strong/90 px-6 py-16 text-center">
+          <p className="font-heading text-[20px] font-bold uppercase text-ink">
             {t(uiText.projects.emptyTitle)}
           </p>
-          <p className="mt-1.5 max-w-[420px] text-[14px] text-text-muted">
+          <p className="mt-2 max-w-[440px] text-[14px] text-muted-bright">
             {t(uiText.projects.emptySubtitle)}
           </p>
           <PillButton
             variant="outlined"
             size="sm"
-            className="mt-5"
+            className="mt-6"
             onClick={() => {
               setQuery('');
               setActiveCategory('all');
@@ -128,9 +127,13 @@ export function ProjectsPage() {
         </div>
       )}
 
-      {/* Side Projects */}
-      <div className="border-t border-white/5 pt-8">
-        <SideProjectsSection id="side-projects" items={sideProjects} />
+      {/* Side Projects Hairline Ledger */}
+      <div className="border-t border-outline pt-12">
+        <SideProjectsSection
+          id="side-projects"
+          eyebrow="02 // LIVE SHIPPED APPS"
+          items={sideProjects}
+        />
       </div>
     </div>
   );

@@ -1,6 +1,8 @@
 import { Check, Copy, Download, Mail, MapPin, Send } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { PageMeta } from '../components/seo/PageMeta';
+import { GlitchHeading, Magnetic } from '../components/soty/MotionPrimitives';
+import { useScrollDirector } from '../components/soty/ScrollDirector';
 import { PillButton } from '../components/ui/PillButton';
 import { GitHubIcon, LinkedInIcon } from '../components/ui/SocialIcons';
 import { useLanguage } from '../context/LanguageContext';
@@ -17,7 +19,10 @@ const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT as string | undef
 
 export function ContactPage() {
   const { locale, t } = useLanguage();
+  const { setCursor, resetCursor } = useScrollDirector();
   const [copied, setCopied] = useState(false);
+  const [toastMsg, setToastMsg] = useState('');
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -25,14 +30,27 @@ export function ContactPage() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
+  useEffect(
+    () => () => {
+      if (toastTimer.current) clearTimeout(toastTimer.current);
+    },
+    [],
+  );
+
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      setToastMsg(`${t(uiText.actions.copied)}: ${profile.email}`);
     } catch {
       window.location.href = `mailto:${profile.email}`;
+      return;
     }
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => {
+      setCopied(false);
+      setToastMsg('');
+    }, 2400);
   };
 
   const validate = (): FormErrors => {
@@ -86,60 +104,71 @@ export function ContactPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="page-shell space-y-10">
       <PageMeta
         title={t(uiText.nav.contact)}
         description={t(uiText.contact.subtitle)}
       />
 
-      <header className="space-y-2">
-        <h1 className="text-[24px] sm:text-[28px] font-bold leading-tight text-text-primary">
-          {t(uiText.contact.title)}
-        </h1>
-        <p className="max-w-[640px] text-[14px] text-text-muted">
+      <header className="border-b border-outline-strong pb-7">
+        <span className="chapter-code">{t(uiText.contact.eyebrow)}</span>
+        <GlitchHeading
+          as="h1"
+          text={t(uiText.contact.title)}
+          className="chapter-title"
+        />
+        <p className="mt-3 max-w-[660px] text-[14.5px] leading-relaxed text-muted-bright">
           {t(uiText.contact.subtitle)}
         </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        {/* Direct Info Card */}
-        <section className="space-y-5 rounded-[8px] bg-bg-base/55 p-5 lg:col-span-5">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
-            <h2 className="text-[18px] font-semibold text-text-primary">
-              {t(uiText.contact.directTitle)}
-            </h2>
-          </div>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* Direct Channels Specimen Plate */}
+        <section className="relative flex flex-col justify-between space-y-6 overflow-hidden rounded-[2px] border border-outline-strong bg-glass-strong/90 p-6 backdrop-blur-md lg:col-span-5">
+          <div className="specimen-grid opacity-20" aria-hidden="true" />
 
-          <div className="space-y-3 text-[14px]">
-            <div className="flex items-center gap-3 text-text-secondary">
-              <MapPin size={16} className="shrink-0 text-accent" aria-hidden="true" />
-              <span>{t(profile.location)}</span>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] bg-surface-interactive p-3">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <Mail size={16} className="shrink-0 text-accent" aria-hidden="true" />
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="truncate font-semibold text-text-primary hover:underline"
-                >
-                  {profile.email}
-                </a>
+          <div className="relative z-10 space-y-5">
+            <div className="flex items-center justify-between border-b border-outline pb-3.5">
+              <div className="flex items-center gap-2.5">
+                <span className="h-2 w-2 bg-ink" aria-hidden="true" />
+                <h2 className="font-mono text-[12px] font-bold uppercase tracking-[1.4px] text-ink">
+                  {t(uiText.contact.directTitle)}
+                </h2>
               </div>
-              <PillButton
-                variant="dark"
-                size="sm"
-                icon={copied ? <Check size={13} className="text-accent" /> : <Copy size={13} />}
-                onClick={handleCopyEmail}
-                className="bg-bg-base/80"
-              >
-                {copied ? t(uiText.actions.copied) : t(uiText.actions.copyEmail)}
-              </PillButton>
+              <span className="font-mono text-[10px] text-muted">01 // DIRECT</span>
+            </div>
+
+            <div className="space-y-3.5 text-[14px]">
+              <div className="flex items-center gap-3 text-muted-bright">
+                <MapPin size={15} className="shrink-0 text-ink" aria-hidden="true" />
+                <span>{t(profile.location)}</span>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-[2px] border border-outline-strong bg-surface/85 p-3.5">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <Mail size={15} className="shrink-0 text-ink" aria-hidden="true" />
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="truncate font-mono text-[12.5px] font-semibold text-ink hover:underline"
+                  >
+                    {profile.email}
+                  </a>
+                </div>
+                <PillButton
+                  variant="outlined"
+                  size="sm"
+                  icon={copied ? <Check size={12} /> : <Copy size={12} />}
+                  onClick={handleCopyEmail}
+                  onMouseEnter={() => setCursor(copied ? 'COPIED ✓' : 'COPY', 'label')}
+                  onMouseLeave={resetCursor}
+                >
+                  {copied ? t(uiText.actions.copied) : t(uiText.actions.copyEmail)}
+                </PillButton>
+              </div>
             </div>
           </div>
 
-          <div className="space-y-2.5 pt-2">
+          <div className="relative z-10 space-y-3 border-t border-outline pt-5">
             <div className="flex flex-wrap gap-2.5">
               <PillButton
                 as="a"
@@ -149,6 +178,8 @@ export function ContactPage() {
                 variant="outlined"
                 size="sm"
                 icon={<GitHubIcon size={14} />}
+                onMouseEnter={() => setCursor('GITHUB ↗', 'label')}
+                onMouseLeave={resetCursor}
               >
                 GitHub
               </PillButton>
@@ -160,38 +191,43 @@ export function ContactPage() {
                 variant="outlined"
                 size="sm"
                 icon={<LinkedInIcon size={14} />}
+                onMouseEnter={() => setCursor('LINKEDIN ↗', 'label')}
+                onMouseLeave={resetCursor}
               >
                 LinkedIn
               </PillButton>
             </div>
 
-            <div className="pt-1">
-              <PillButton
-                as="a"
-                href={profile.cvUrl[locale]}
-                download
-                variant="dark"
-                size="md"
-                icon={<Download size={15} />}
-                className="w-full"
-              >
-                {t(uiText.actions.downloadCv)} ({locale.toUpperCase()})
-              </PillButton>
-            </div>
+            <PillButton
+              as="a"
+              href={profile.cvUrl[locale]}
+              download
+              variant="dark"
+              size="md"
+              icon={<Download size={14} />}
+              className="w-full"
+              onMouseEnter={() => setCursor('CV PDF ↓', 'label')}
+              onMouseLeave={resetCursor}
+            >
+              {t(uiText.actions.downloadCv)} ({locale.toUpperCase()})
+            </PillButton>
           </div>
         </section>
 
-        {/* Contact Form */}
-        <section className="rounded-[8px] bg-bg-base/55 p-5 lg:col-span-7">
-          <h2 className="mb-4 text-[18px] font-semibold text-text-primary">
-            {t(uiText.contact.formTitle)}
-          </h2>
+        {/* Architectural Contact Form */}
+        <section className="rounded-[2px] border border-outline-strong bg-glass-strong/90 p-6 backdrop-blur-md lg:col-span-7">
+          <div className="mb-5 flex items-center justify-between border-b border-outline pb-3.5">
+            <h2 className="font-mono text-[12px] font-bold uppercase tracking-[1.4px] text-ink">
+              {t(uiText.contact.formTitle)}
+            </h2>
+            <span className="font-mono text-[10px] text-muted">02 // FORM</span>
+          </div>
 
-          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+          <form onSubmit={handleSubmit} noValidate className="space-y-5">
             <div>
               <label
                 htmlFor="contact-name"
-                className="mb-1.5 block text-[13px] font-bold text-text-secondary"
+                className="mb-2 block font-mono text-[11px] font-bold uppercase tracking-[1.2px] text-muted-bright"
               >
                 {t(uiText.contact.nameLabel)}
               </label>
@@ -202,10 +238,10 @@ export function ContactPage() {
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t(uiText.contact.namePlaceholder)}
                 aria-invalid={Boolean(errors.name)}
-                className="w-full rounded-[6px] bg-surface-interactive px-4 py-3 text-[14px] text-text-primary placeholder:text-text-muted shadow-inset-input focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-text-primary"
+                className="w-full rounded-[2px] border border-outline-strong bg-surface px-4 py-3 text-[14px] text-ink placeholder:text-muted transition-colors focus:border-ink focus:outline-none"
               />
               {errors.name && (
-                <p role="alert" className="mt-1.5 text-[12px] font-semibold text-negative">
+                <p role="alert" className="mt-1.5 font-mono text-[11.5px] font-semibold text-danger">
                   {errors.name}
                 </p>
               )}
@@ -214,7 +250,7 @@ export function ContactPage() {
             <div>
               <label
                 htmlFor="contact-email"
-                className="mb-1.5 block text-[13px] font-bold text-text-secondary"
+                className="mb-2 block font-mono text-[11px] font-bold uppercase tracking-[1.2px] text-muted-bright"
               >
                 {t(uiText.contact.emailLabel)}
               </label>
@@ -225,10 +261,10 @@ export function ContactPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t(uiText.contact.emailPlaceholder)}
                 aria-invalid={Boolean(errors.email)}
-                className="w-full rounded-[6px] bg-surface-interactive px-4 py-3 text-[14px] text-text-primary placeholder:text-text-muted shadow-inset-input focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-text-primary"
+                className="w-full rounded-[2px] border border-outline-strong bg-surface px-4 py-3 text-[14px] text-ink placeholder:text-muted transition-colors focus:border-ink focus:outline-none"
               />
               {errors.email && (
-                <p role="alert" className="mt-1.5 text-[12px] font-semibold text-negative">
+                <p role="alert" className="mt-1.5 font-mono text-[11.5px] font-semibold text-danger">
                   {errors.email}
                 </p>
               )}
@@ -237,7 +273,7 @@ export function ContactPage() {
             <div>
               <label
                 htmlFor="contact-message"
-                className="mb-1.5 block text-[13px] font-bold text-text-secondary"
+                className="mb-2 block font-mono text-[11px] font-bold uppercase tracking-[1.2px] text-muted-bright"
               >
                 {t(uiText.contact.messageLabel)}
               </label>
@@ -248,10 +284,10 @@ export function ContactPage() {
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={t(uiText.contact.messagePlaceholder)}
                 aria-invalid={Boolean(errors.message)}
-                className="w-full resize-y rounded-[6px] bg-surface-interactive px-4 py-3 text-[14px] text-text-primary placeholder:text-text-muted shadow-inset-input focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-text-primary"
+                className="w-full resize-y rounded-[2px] border border-outline-strong bg-surface px-4 py-3 text-[14px] text-ink placeholder:text-muted transition-colors focus:border-ink focus:outline-none"
               />
               {errors.message && (
-                <p role="alert" className="mt-1.5 text-[12px] font-semibold text-negative">
+                <p role="alert" className="mt-1.5 font-mono text-[11.5px] font-semibold text-danger">
                   {errors.message}
                 </p>
               )}
@@ -260,40 +296,54 @@ export function ContactPage() {
             {status === 'success' && (
               <div
                 role="status"
-                className="rounded-[6px] bg-accent/15 px-4 py-3 text-[13px] text-accent"
+                className="rounded-[2px] border border-ink bg-ink px-4 py-3 text-[13px] text-canvas"
               >
-                <p className="font-bold">{t(uiText.contact.successTitle)}</p>
-                <p className="mt-0.5 text-text-secondary">{t(uiText.contact.successBody)}</p>
+                <p className="font-mono font-bold uppercase tracking-[0.8px]">
+                  {t(uiText.contact.successTitle)}
+                </p>
+                <p className="mt-0.5 opacity-85">{t(uiText.contact.successBody)}</p>
               </div>
             )}
 
             {status === 'error' && (
-              <p role="alert" className="text-[13px] font-semibold text-negative">
+              <p role="alert" className="font-mono text-[12px] font-semibold text-danger">
                 {t(uiText.contact.errSubmit)}
               </p>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <PillButton
-                type="submit"
-                variant="accent"
-                size="md"
-                disabled={status === 'submitting'}
-                icon={<Send size={14} />}
-              >
-                {status === 'submitting'
-                  ? t(uiText.actions.sending)
-                  : t(uiText.actions.sendMessage)}
-              </PillButton>
+              <Magnetic strength={7}>
+                <PillButton
+                  type="submit"
+                  variant="accent"
+                  size="md"
+                  disabled={status === 'submitting'}
+                  icon={<Send size={14} />}
+                  onMouseEnter={() => setCursor('SEND ↗', 'label')}
+                  onMouseLeave={resetCursor}
+                >
+                  {status === 'submitting'
+                    ? t(uiText.actions.sending)
+                    : t(uiText.actions.sendMessage)}
+                </PillButton>
+              </Magnetic>
 
               {!CONTACT_ENDPOINT && (
-                <p className="text-[12px] text-text-muted">
+                <p className="font-mono text-[11px] text-muted">
                   {t(uiText.contact.mailtoFallbackNote)}
                 </p>
               )}
             </div>
           </form>
         </section>
+      </div>
+
+      <div
+        className={`toast${toastMsg ? ' toast-visible' : ''}`}
+        role="status"
+        aria-live="polite"
+      >
+        {toastMsg}
       </div>
     </div>
   );

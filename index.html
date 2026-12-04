@@ -1,9 +1,22 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#121212" />
+    <meta name="theme-color" content="#08080a" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('hp-portfolio-theme');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f4f1' : '#08080a');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://portfolio.phamhaiphuc.id.vn/" />
 
@@ -41,11 +54,11 @@
     />
     <meta name="twitter:image" content="https://portfolio.phamhaiphuc.id.vn/og-image.svg" />
 
-    <!-- Typography: Be Vietnam Pro (400, 600, 700) -->
+    <!-- Typography: Syne (Display), Chakra Petch (UI & Vietnamese), Geist Mono (Telemetry) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
       rel="stylesheet"
     />
 

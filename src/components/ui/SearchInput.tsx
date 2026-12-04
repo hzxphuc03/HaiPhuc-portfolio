@@ -16,11 +16,11 @@ export function SearchInput({
   className = '',
 }: SearchInputProps) {
   return (
-    <div className={`relative w-full max-w-[440px] ${className}`}>
+    <div className={`relative w-full max-w-[460px] ${className}`}>
       <Search
-        size={18}
+        size={16}
         aria-hidden="true"
-        className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-text-muted"
+        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
       />
       <input
         type="search"
@@ -28,16 +28,16 @@ export function SearchInput({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={ariaLabel}
-        className="w-full rounded-[500px] bg-surface-interactive py-3 pl-12 pr-11 text-[14px] text-text-primary placeholder:text-text-muted shadow-inset-input transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-text-primary [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+        className="w-full rounded-[2px] border border-outline-strong bg-glass-strong py-3 pl-10 pr-10 font-mono text-[12.5px] text-ink placeholder:text-muted transition-colors focus:border-ink focus:outline-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
       />
       {value && (
         <button
           type="button"
           onClick={() => onChange('')}
           aria-label="Clear search"
-          className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center rounded-full text-text-muted hover:bg-surface-hover hover:text-text-primary cursor-pointer"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-transparent text-muted transition-colors hover:border-outline-strong hover:bg-ink hover:text-canvas cursor-pointer"
         >
-          <X size={15} />
+          <X size={14} />
         </button>
       )}
     </div>

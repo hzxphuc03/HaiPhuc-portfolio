@@ -1,30 +1,50 @@
-import { Disc3 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { PageMeta } from '../components/seo/PageMeta';
+import { GlitchHeading, Magnetic } from '../components/soty/MotionPrimitives';
+import { useScrollDirector } from '../components/soty/ScrollDirector';
 import { PillButton } from '../components/ui/PillButton';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/ui';
 
 export function NotFoundPage() {
   const { t } = useLanguage();
+  const { setCursor, resetCursor } = useScrollDirector();
 
   return (
-    <div className="flex min-h-[55vh] flex-col items-center justify-center text-center">
+    <div className="page-shell flex min-h-[72svh] flex-col items-center justify-center text-center">
       <PageMeta title="404" description={t(uiText.notFound.subtitle)} />
-      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-surface-interactive text-accent shadow-medium">
-        <Disc3 size={30} />
-      </div>
-      <p className="text-[12px] font-bold uppercase tracking-[1.6px] text-accent">
-        {uiText.notFound.code}
-      </p>
-      <h1 className="mt-2 text-[24px] font-bold text-text-primary">
+
+      <span className="chapter-code">{t(uiText.notFound.eyebrow)}</span>
+
+      <GlitchHeading
+        as="h1"
+        text={uiText.notFound.code}
+        className="font-display text-[clamp(88px,18vw,172px)] font-extrabold leading-[0.9] tracking-[-0.06em] text-ink"
+      />
+
+      <p className="mt-4 font-heading text-[22px] font-bold uppercase text-ink sm:text-[26px]">
         {t(uiText.notFound.title)}
-      </h1>
-      <p className="mt-2 max-w-[400px] text-[14px] text-text-muted">
+      </p>
+
+      <p className="mt-2 max-w-[440px] text-[14.5px] leading-relaxed text-muted-bright">
         {t(uiText.notFound.subtitle)}
       </p>
-      <PillButton as="link" to="/" variant="accent" size="md" className="mt-6">
-        {t(uiText.notFound.backHome)}
-      </PillButton>
+
+      <div className="mt-8">
+        <Magnetic strength={8}>
+          <PillButton
+            as="link"
+            to="/"
+            variant="accent"
+            size="md"
+            icon={<ArrowUpRight size={15} />}
+            onMouseEnter={() => setCursor('HOME ↗', 'label')}
+            onMouseLeave={resetCursor}
+          >
+            {t(uiText.notFound.backHome)}
+          </PillButton>
+        </Magnetic>
+      </div>
     </div>
   );
 }

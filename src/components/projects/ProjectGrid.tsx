@@ -7,9 +7,9 @@ interface ProjectGridProps {
 
 export function ProjectGrid({ items }: ProjectGridProps) {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
-      {items.map((project) => (
-        <ProjectCard key={project.slug} project={project} />
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {items.map((project, idx) => (
+        <ProjectCard key={project.slug} project={project} index={idx} />
       ))}
     </div>
   );

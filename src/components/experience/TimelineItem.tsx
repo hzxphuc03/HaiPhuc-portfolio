@@ -5,90 +5,97 @@ import type { ExperienceItem } from '../../types/portfolio';
 
 interface TimelineItemProps {
   item: ExperienceItem;
+  index?: number;
   isLast: boolean;
 }
 
-export function TimelineItem({ item, isLast }: TimelineItemProps) {
+export function TimelineItem({ item, index = 0, isLast }: TimelineItemProps) {
   const { t } = useLanguage();
+  const indexLabel = String(index + 1).padStart(2, '0');
 
   return (
-    <article className="relative pl-8 pb-8 last:pb-0">
-      {/* Vertical timeline track */}
+    <article className="relative pl-8 pb-9 last:pb-0 sm:pl-10">
+      {/* Vertical 1px architectural rail */}
       {!isLast && (
         <span
           aria-hidden="true"
-          className="absolute left-[9px] top-5 bottom-0 w-[2px] bg-surface-elevated"
+          className="absolute left-[7px] top-6 bottom-0 w-px bg-outline-strong"
         />
       )}
 
-      {/* Milestone dot */}
+      {/* Square 2px architectural node */}
       <span
         aria-hidden="true"
         className={[
-          'absolute left-0 top-1.5 flex h-5 w-5 items-center justify-center rounded-full',
-          item.current ? 'bg-accent/20' : 'bg-surface-elevated',
+          'absolute left-0 top-2 flex h-[15px] w-[15px] items-center justify-center rounded-[2px] border',
+          item.current
+            ? 'border-ink bg-ink'
+            : 'border-outline-strong bg-canvas',
         ].join(' ')}
       >
         <span
           className={[
-            'h-2.5 w-2.5 rounded-full',
-            item.current ? 'bg-accent' : 'bg-border-strong',
+            'h-[5px] w-[5px]',
+            item.current ? 'bg-canvas' : 'bg-muted',
           ].join(' ')}
         />
       </span>
 
-      <div className="rounded-[8px] bg-surface-interactive/75 p-4 sm:p-5 transition-colors hover:bg-surface-elevated">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[12px] font-bold uppercase tracking-[1px] text-text-muted">
+      <div className="rounded-[2px] border border-outline-strong bg-glass-strong/90 p-5 backdrop-blur-md transition-colors duration-200 hover:border-ink sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline pb-3.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="font-mono text-[11px] font-bold tracking-[1.4px] text-muted">
+              {indexLabel} //
+            </span>
+            <span className="font-mono text-[11.5px] font-bold uppercase tracking-[1px] text-ink">
               {t(item.period)}
             </span>
             {item.current && (
-              <span className="rounded-[2px] bg-accent/15 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.8px] text-accent">
+              <span className="rounded-[2px] bg-ink px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-[1px] text-canvas">
                 {t(uiText.experience.currentBadge)}
               </span>
             )}
           </div>
-          <span className="inline-flex items-center gap-1 text-[12px] text-text-muted">
-            <MapPin size={13} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted">
+            <MapPin size={12} aria-hidden="true" />
             {t(item.location)}
           </span>
         </div>
 
-        <h3 className="mt-2 text-[18px] font-bold leading-snug text-text-primary">
+        <h3 className="mt-4 font-heading text-[21px] font-bold uppercase leading-snug tracking-[-0.015em] text-ink sm:text-[24px]">
           {t(item.role)}
         </h3>
-        <p className="mt-0.5 text-[14px] font-semibold text-accent">
+        <p className="mt-1 font-mono text-[12px] font-semibold uppercase tracking-[0.8px] text-muted-bright">
           {item.company}
           {item.department && (
-            <span className="font-normal text-text-secondary">
+            <span className="font-normal text-muted">
               {' '}
-              — {t(item.department)}
+              // {t(item.department)}
             </span>
           )}
         </p>
 
-        <p className="mt-3 text-[14px] leading-relaxed text-text-secondary">
+        <p className="mt-3.5 text-[14.5px] leading-relaxed text-muted-bright">
           {t(item.summary)}
         </p>
 
-        <ul className="mt-3.5 space-y-2 text-[14px] leading-relaxed text-text-secondary">
+        <ul className="mt-4 space-y-2.5 border-t border-outline pt-4 text-[14px] leading-relaxed text-muted-bright">
           {item.highlights.map((bullet, idx) => (
-            <li key={idx} className="flex items-start gap-2.5">
+            <li key={idx} className="flex items-start gap-3">
               <span
                 aria-hidden="true"
-                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                className="mt-2 h-1.5 w-1.5 shrink-0 bg-ink"
               />
               <span>{t(bullet)}</span>
             </li>
           ))}
         </ul>
 
-        <div className="mt-4 flex flex-wrap gap-1.5">
+        <div className="mt-5 flex flex-wrap gap-2 border-t border-outline pt-4">
           {item.techStack.map((tech) => (
             <span
               key={tech}
-              className="rounded-full bg-bg-base/80 px-3 py-1 text-[12px] font-semibold text-text-secondary"
+              className="rounded-[2px] border border-outline px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.6px] text-muted-bright"
             >
               {tech}
             </span>

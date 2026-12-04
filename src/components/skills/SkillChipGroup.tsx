@@ -4,40 +4,48 @@ import type { Skill, SkillGenre } from '../../types/portfolio';
 
 interface SkillChipGroupProps {
   genre: SkillGenre;
+  index?: number;
   items: Skill[];
 }
 
-export function SkillChipGroup({ genre, items }: SkillChipGroupProps) {
+export function SkillChipGroup({ genre, index = 0, items }: SkillChipGroupProps) {
   const { t } = useLanguage();
 
   if (items.length === 0) return null;
 
+  const indexLabel = String(index + 1).padStart(2, '0');
+
   return (
-    <section className="rounded-[8px] bg-bg-base/50 p-4 sm:p-5">
-      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-[18px] font-semibold leading-tight text-text-primary">
-          {t(genre.name)}
-        </h3>
-        <span className="text-[12px] text-text-muted">{t(genre.tagline)}</span>
+    <section className="border-t border-outline-strong bg-glass/65 px-5 py-6 backdrop-blur-md">
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-outline pb-3.5">
+        <div className="flex flex-wrap items-baseline gap-3">
+          <span className="font-mono text-[11px] font-bold tracking-[1.4px] text-muted">
+            {indexLabel} //
+          </span>
+          <h3 className="font-heading text-[20px] font-bold uppercase leading-tight tracking-[-0.02em] text-ink">
+            {t(genre.name)}
+          </h3>
+        </div>
+        <span className="font-mono text-[11.5px] text-muted">
+          {t(genre.tagline)}
+        </span>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-3">
         {items.map((skill) => (
           <div
             key={skill.name}
-            className="inline-flex items-center gap-2 rounded-full bg-surface-interactive px-3.5 py-2 text-[14px] text-text-primary transition-colors hover:bg-surface-hover"
+            className="chamfer-tile group"
           >
-            {skill.level === 'core' && (
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-accent"
-              />
-            )}
-            <span className={skill.level === 'core' ? 'font-bold' : 'font-normal'}>
+            <span
+              aria-hidden="true"
+              className={`chamfer-dot${skill.level === 'core' ? ' chamfer-dot-core' : ''}`}
+            />
+            <span className={skill.level === 'core' ? 'font-bold' : 'font-medium'}>
               {skill.name}
             </span>
-            <span className="rounded-full bg-bg-base/70 px-2 py-0.5 text-[10.5px] font-semibold capitalize text-text-muted">
-              {t(skillLevelLabels[skill.level])}
+            <span className="ml-1 font-mono text-[9.5px] tracking-[0.8px] opacity-65">
+              [{t(skillLevelLabels[skill.level])}]
             </span>
           </div>
         ))}

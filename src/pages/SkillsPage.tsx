@@ -37,25 +37,29 @@ export function SkillsPage() {
   }, [activeGenre]);
 
   return (
-    <div className="space-y-7">
+    <div className="page-shell space-y-10">
       <PageMeta
         title={t(uiText.nav.skills)}
         description={t(uiText.skills.subtitle)}
       />
 
-      <header className="space-y-2">
-        <h1 className="text-[24px] sm:text-[28px] font-bold leading-tight text-text-primary">
-          {t(uiText.skills.title)}
-        </h1>
-        <p className="text-[14px] text-text-muted">
+      <header className="border-b border-outline-strong pb-7">
+        <span className="chapter-code">{t(uiText.skills.eyebrow)}</span>
+        <div className="chapter-title-row">
+          <h1 className="chapter-title">{t(uiText.skills.title)}</h1>
+          <span className="rounded-[2px] border border-outline-strong bg-glass px-3 py-1 font-mono text-[11px] font-bold tracking-[1px] text-ink">
+            {String(skills.length).padStart(2, '0')} TECHNOLOGIES
+          </span>
+        </div>
+        <p className="mt-3 max-w-[680px] text-[14.5px] leading-relaxed text-muted-bright">
           {t(uiText.skills.subtitle)}
         </p>
       </header>
 
-      {/* Genre Filter Pills */}
+      {/* Domain Filter Bar */}
       <div className="flex flex-wrap items-center gap-2">
         <GenreChip
-          label={t(uiText.skills.allGenres)}
+          label={t(uiText.skills.allDomains)}
           count={skills.length}
           active={activeGenre === 'all'}
           onClick={() => setGenre('all')}
@@ -71,19 +75,20 @@ export function SkillsPage() {
         ))}
       </div>
 
-      {/* Browse Genres Artwork Cards */}
-      <section aria-labelledby="browse-genres-heading" className="space-y-3">
+      {/* Monochrome Specimen Domain Cards */}
+      <section aria-labelledby="browse-domains-heading" className="space-y-4">
         <h2
-          id="browse-genres-heading"
-          className="text-[18px] font-semibold text-text-primary"
+          id="browse-domains-heading"
+          className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-muted"
         >
-          {t(uiText.skills.browseGenres)}
+          // {t(uiText.skills.browseDomains)}
         </h2>
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
-          {skillGenres.map((genre) => (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {skillGenres.map((genre, idx) => (
             <GenreCard
               key={genre.id}
               genre={genre}
+              index={idx}
               count={skills.filter((s) => s.genre === genre.id).length}
               active={activeGenre === genre.id}
               onClick={() => setGenre(activeGenre === genre.id ? 'all' : genre.id)}
@@ -92,19 +97,20 @@ export function SkillsPage() {
         </div>
       </section>
 
-      {/* Skill Chip Groups */}
+      {/* Technology Matrix with 45° Chamfered Tiles */}
       <section aria-labelledby="stack-list-heading" className="space-y-4">
         <h2
           id="stack-list-heading"
-          className="text-[18px] font-semibold text-text-primary"
+          className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-muted"
         >
-          {t(uiText.skills.stackList)}
+          // {t(uiText.skills.stackList)}
         </h2>
-        <div className="space-y-4">
-          {visibleGenres.map((genre) => (
+        <div className="space-y-5">
+          {visibleGenres.map((genre, idx) => (
             <SkillChipGroup
               key={genre.id}
               genre={genre}
+              index={idx}
               items={skills.filter((s) => s.genre === genre.id)}
             />
           ))}
